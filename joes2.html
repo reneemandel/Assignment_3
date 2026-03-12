@@ -1,0 +1,173 @@
+<!-- Assignment 3, Renee Mandel -->
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joes Hotdogs</title>
+
+<!-- Styled menu to practice css! -->
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f8f9fa; 
+            color: #333;
+            line-height: 1.6;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #d9534f;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }   
+
+
+        .selection-section, #cart, .menu-section {
+            background: #ffffff;
+            padding: 15px;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        #cart h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            font-size: 18px;
+        }
+
+
+        select, button {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+        }
+
+
+        button.checkout-btn {
+            background-color: #d9534f; 
+        }
+
+
+    </style>
+
+    <script>
+        //Using a class
+        function HotdogMenu3(name, price) {   //defines the class and constructor - slide 174 for refrence!
+            this.name = name;
+            this.price = price;
+        }
+
+        //array of 4 instances
+        var hotdogArrays = [
+            new HotdogMenu3("Hotdogs", 4.00),
+            new HotdogMenu3("Fries", 3.50),
+            new HotdogMenu3("Soda", 1.50),
+            new HotdogMenu3("Sauerkraut", 1.00)
+        ];
+
+        //Part 5
+        //tracks order - empty array, loop through food names to set their starting order count to 0
+        var quantities = [];
+        hotdogArrays.forEach(key => {
+            quantities[key.name] = 0;
+        });
+
+        // Add cart function is added so it runs when clicked
+        // when the button is clicked, it looks at the dropdown to see what was picked, goes to your quantities array, and adds 1.
+        function addCart() {
+            var sel = document.getElementById("itemSelect");
+            var selectedName = sel.options[sel.selectedIndex].text;
+            quantities[selectedName]++;
+            updateCartInfo();
+        }
+
+        function updateCartInfo() {
+            var cartInfo = document.getElementById("cartItems");
+            var str = "";
+
+            // Loop through associative array (Slide 155)
+            // loop oes through thr quanitity tracker. if customer bought at least 1 of something, it adds it to a string to be shown in the <div>.
+            for (itemKey in quantities) {
+                if (quantities[itemKey] > 0) {
+                    str += itemKey + ": " + quantities[itemKey] + "<br>";
+                }
+            }
+            cartInfo.innerHTML = str;
+        }
+
+        //Part 6
+        //looks at the price inside hotdogArrays and multiplies it by the number inside quantities. this builds a receipt, shows it in an alert, and wipes the cart clean (sets it back to 0).
+        function checkout() {
+            var total = 0;
+            var receipt = "Joe's Hotdogs Receipt\n";
+
+            hotdogArrays.forEach(key => {
+                var qty = quantities[key.name];
+                if (qty > 0) {
+                    var cost = qty * key.price;
+                    receipt += qty + " " + key.name + " ($" + cost.toFixed(2) + ")\n";
+                    total += cost;
+                    quantities[key.name] = 0;
+                }
+            });
+
+            alert(receipt + "\nTotal: $" + total.toFixed(2));
+            updateCartInfo();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Joe's Hotdogs</h1>
+
+        <div class="menu-section">
+            <script>
+                //print them
+                hotdogArrays.forEach(key => {
+                    document.write("<strong>" + key.name + "</strong>: $" + key.price.toFixed(2) + "<br>");
+                });
+            </script>
+        </div>
+
+        <!-- Part 4 -->
+        <div class="selection-section">
+            <p><strong>Select an item:</strong></p>
+            <select id="itemSelect">
+                <script>
+                    //created from array/not hard coded - Slide 149 and on using forEach
+                    hotdogArrays.forEach(key => {
+                        document.write("<option value='" + key.price + "'>" + key.name + "</option>"); //option value is price, option text is name
+                    });
+                </script>
+            </select>
+
+            <!-- Add cart function is added so it runs when clicked -->
+            <button class="add-btn" onclick="addCart()">Add to Cart</button>
+        </div>
+
+        <!-- defines shopping cart area with border -->
+        <div id="cart">
+            <h3>Shopping Cart</h3>
+            <div id="cartItems">Your cart is empty</div>
+        </div>
+
+        <!-- Checkout function is added so it runs when clicked -->
+        <button class="checkout-btn" onclick="checkout()">Complete Checkout</button>
+    </div>
+</body>
+
+</html>

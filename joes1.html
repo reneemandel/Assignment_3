@@ -1,0 +1,66 @@
+<!-- Assignment 3, Renee Mandel -->
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joes Hotdogs</title>
+    <script>
+        // Part 1: Using an associative array
+        hotdogMenu = []; //creates empty array
+        hotdogMenu["Hotdogs"] = 4.00; // assigns keys and values
+        hotdogMenu["Fries"] = 3.50;
+        hotdogMenu["Soda"] = 1.50;
+        hotdogMenu["Sauerkraut"] = 1.00;
+
+        // Part 2: Using an object
+        var hotdogMenu2 = { //creates object
+            Hotdogs: 4.00, //define key and value
+            Fries: 3.50,
+            Soda: 1.50, 
+            Sauerkraut: 1.00
+        }
+
+        //Part 3: Using a class
+        function HotdogMenu3(name, price) {   //defines the class and constructor
+            this.name = name;
+            this.price = price;
+        }
+
+        //array of 4 instances
+        var hotdogArrays = [
+            new HotdogMenu3("Hotdogs", 4.00),
+            new HotdogMenu3("Fries", 3.50),
+            new HotdogMenu3("Soda", 1.50),
+            new HotdogMenu3("Sauerkraut", 1.00)
+        ]
+    </script>
+</head>
+
+<body>
+    <h1>Using an Associative Array</h1>
+    <script>
+        for (key in hotdogMenu) {
+            document.write(key + ": $" + hotdogMenu[key].toFixed(2) + "<br>"); //for in loop that goes through the array and prints the key: $value
+        }
+    </script>
+
+    <h1>Using an object</h1> 
+    <script>
+        var keys = Object.keys(hotdogMenu2); //grabs the keys and puts in an array
+        keys.forEach(key => {
+            document.write(key + ": $" + hotdogMenu2[key].toFixed(2) + "<br>"); //this is saying for all keys in list do this... (for all keys write the key : $ and the value)
+        })
+    </script>
+
+    <h1>Using a class</h1> 
+    <script>
+        //print them
+        hotdogArrays.forEach(key => {
+            document.write(key.name + ": $" + key.price.toFixed(2) + "<br>");
+        })
+    </script>
+</body>
+
+</html>
